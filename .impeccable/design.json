@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T00:00:00Z",
+  "title": "Design System: Screen Mods",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Ember Orange", "canonical": "#f08c3c", "tonalRamp": ["#3a1c05", "#5c2e0b", "#844313", "#ad5a1c", "#d27229", "#f08c3c", "#f6b07a", "#fbd9bd"] },
+      "accent-ink": { "role": "primary", "displayName": "Ember Ink", "canonical": "#1a1006", "tonalRamp": ["#1a1006", "#2e1d0c", "#473013", "#61441c", "#7d5a28", "#9b7340", "#bf9d74", "#e3cfb6"] },
+      "ground": { "role": "neutral", "displayName": "Island Ground", "canonical": "#111113", "tonalRamp": ["#111113", "#1b1b1e", "#242428", "#2a2a2f", "#3a3a42", "#55555e", "#8e8e99", "#f4f4f5"] },
+      "raised": { "role": "neutral", "displayName": "Raised Slate", "canonical": "#1b1b1e", "tonalRamp": ["#111113", "#1b1b1e", "#242428", "#2a2a2f", "#3a3a42", "#55555e", "#8e8e99", "#f4f4f5"] },
+      "raised-2": { "role": "neutral", "displayName": "Raised Slate Two", "canonical": "#242428", "tonalRamp": ["#111113", "#1b1b1e", "#242428", "#2a2a2f", "#3a3a42", "#55555e", "#8e8e99", "#f4f4f5"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#2a2a2f", "tonalRamp": ["#111113", "#1b1b1e", "#242428", "#2a2a2f", "#3a3a42", "#55555e", "#8e8e99", "#f4f4f5"] },
+      "fg": { "role": "neutral", "displayName": "Bright Text", "canonical": "#f4f4f5", "tonalRamp": ["#111113", "#2a2a2f", "#55555e", "#8e8e99", "#a8a8b3", "#c8c8cf", "#e2e2e6", "#f4f4f5"] },
+      "fg-dim": { "role": "neutral", "displayName": "Dim Text", "canonical": "#a8a8b3", "tonalRamp": ["#111113", "#2a2a2f", "#55555e", "#8e8e99", "#a8a8b3", "#c8c8cf", "#e2e2e6", "#f4f4f5"] },
+      "fg-faint": { "role": "neutral", "displayName": "Faint Text", "canonical": "#8e8e99", "tonalRamp": ["#111113", "#2a2a2f", "#55555e", "#8e8e99", "#a8a8b3", "#c8c8cf", "#e2e2e6", "#f4f4f5"] },
+      "notch-grey": { "role": "neutral", "displayName": "Notch Grey", "canonical": "#55555e", "tonalRamp": ["#111113", "#2a2a2f", "#3a3a42", "#55555e", "#71717b", "#8e8e99", "#c8c8cf", "#f4f4f5"] },
+      "ok": { "role": "tertiary", "displayName": "Connected Green", "canonical": "#56d364", "tonalRamp": ["#033a16", "#0f5323", "#196c2e", "#238636", "#2ea043", "#56d364", "#8ee59a", "#c9f4cf"] },
+      "warn": { "role": "tertiary", "displayName": "Attention Amber", "canonical": "#fbbf24", "tonalRamp": ["#3d2a02", "#5e4105", "#87600a", "#b07f10", "#d99f18", "#fbbf24", "#fcd772", "#feefc4"] },
+      "bad": { "role": "tertiary", "displayName": "Error Red", "canonical": "#f87171", "tonalRamp": ["#3f0c0c", "#621515", "#8a2020", "#b32e2e", "#dc4a4a", "#f87171", "#fba5a5", "#fdd8d8"] },
+      "gh-0": { "role": "tertiary", "displayName": "Contribution Level 0", "canonical": "#151b23", "tonalRamp": ["#151b23", "#033a16", "#0f5323", "#196c2e", "#238636", "#2ea043", "#56d364", "#c9f4cf"] },
+      "gh-1": { "role": "tertiary", "displayName": "Contribution Level 1", "canonical": "#033a16", "tonalRamp": ["#151b23", "#033a16", "#0f5323", "#196c2e", "#238636", "#2ea043", "#56d364", "#c9f4cf"] },
+      "gh-2": { "role": "tertiary", "displayName": "Contribution Level 2", "canonical": "#196c2e", "tonalRamp": ["#151b23", "#033a16", "#0f5323", "#196c2e", "#238636", "#2ea043", "#56d364", "#c9f4cf"] },
+      "gh-3": { "role": "tertiary", "displayName": "Contribution Level 3", "canonical": "#2ea043", "tonalRamp": ["#151b23", "#033a16", "#0f5323", "#196c2e", "#238636", "#2ea043", "#56d364", "#c9f4cf"] },
+      "gh-4": { "role": "tertiary", "displayName": "Contribution Level 4", "canonical": "#56d364", "tonalRamp": ["#151b23", "#033a16", "#0f5323", "#196c2e", "#238636", "#2ea043", "#56d364", "#c9f4cf"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Settings window title only." },
+      "title": { "displayName": "Title", "purpose": "Card and day-detail headings, strip pill items, percentages; settings row titles use 500." },
+      "body": { "displayName": "Body", "purpose": "Base for every surface; tabular numerals on globally." },
+      "caption": { "displayName": "Caption", "purpose": "Row descriptions, status lines, preview caption, checkbox labels." },
+      "label": { "displayName": "Group Label", "purpose": "Uppercase settings group headings above each row group." },
+      "mono": { "displayName": "Mono", "purpose": "Command names inside descriptions, on a raised-2 chip." }
+    },
+    "shadows": [
+      { "name": "row-divider", "value": "inset 0 1px 0 var(--line)", "purpose": "Between adjacent rows, above the open strip and above day detail." },
+      { "name": "header-rule", "value": "0 1px 0 var(--line)", "purpose": "Under the sticky settings header." },
+      { "name": "control-ring", "value": "inset 0 0 0 1px #3a3a42", "purpose": "Unselected switch track and selected segment." },
+      { "name": "thumb-halo", "value": "0 0 0 3px var(--raised)", "purpose": "Separates the slider thumb from its track." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "All island, pill, switch-knob and meter motion." },
+      { "name": "island-open", "value": "clip-path 300ms ease-out", "purpose": "Strip or pill unclips into the panel." },
+      { "name": "island-close", "value": "clip-path 200ms ease-out", "purpose": "Panel clips back to the strip or pill." },
+      { "name": "content-in", "value": "opacity 220ms 60ms, transform 300ms (8px rise)", "purpose": "Panel content entrance after the clip starts." },
+      { "name": "hover-state", "value": "120ms ease", "purpose": "Background, border and color changes on controls." },
+      { "name": "meter-fill", "value": "width 400ms ease-out", "purpose": "Usage bar fill updates." }
+    ],
+    "breakpoints": [
+      { "name": "settings-narrow", "value": "700px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Launch Button",
+      "kind": "button",
+      "refersTo": "button-launch",
+      "description": "One-click launcher in the island panel with an orange leading icon.",
+      "html": "<button class=\"ds-launch\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"15\" rx=\"2.5\"/><path d=\"m7 9.5 3 2.5-3 2.5M12.5 15h4.5\"/></svg>Claude Code</button>",
+      "css": ".ds-launch { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; background: var(--raised, #1b1b1e); color: var(--fg, #f4f4f5); border: 1px solid var(--line, #2a2a2f); border-radius: 8px; font: 500 13px/1.4 \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif; cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease; } .ds-launch:hover { background: var(--raised-2, #242428); border-color: #3a3a40; } .ds-launch:active { transform: scale(0.97); } .ds-launch:focus-visible { outline: 2px solid var(--accent, #f08c3c); outline-offset: 2px; } .ds-icon { width: 16px; height: 16px; color: var(--accent, #f08c3c); stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Transparent square button for reorder and year navigation.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Move up\"><svg viewBox=\"0 0 24 24\"><path d=\"m6 15 6-6 6 6\"/></svg></button>",
+      "css": ".ds-icon-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; background: none; color: var(--fg-dim, #a8a8b3); border: 0; border-radius: 6px; cursor: pointer; } .ds-icon-btn:hover:not(:disabled) { background: var(--raised-2, #242428); color: var(--fg, #f4f4f5); } .ds-icon-btn:focus-visible { outline: 2px solid var(--accent, #f08c3c); outline-offset: 2px; } .ds-icon-btn:disabled { opacity: 0.25; cursor: default; } .ds-icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Full-width settings search; border turns orange on focus.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.2-4.2\"/></svg><input type=\"search\" placeholder=\"Search settings\"></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: var(--raised, #1b1b1e); border: 1px solid var(--line, #2a2a2f); border-radius: 8px; color: var(--fg-faint, #8e8e99); transition: border-color 120ms ease; } .ds-search:focus-within { border-color: var(--accent, #f08c3c); } .ds-search svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; } .ds-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--fg, #f4f4f5); font: 13px/1.4 \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif; } .ds-search input::placeholder { color: var(--fg-faint, #8e8e99); }"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "On/off toggle; orange track with ink knob when on.",
+      "html": "<input type=\"checkbox\" class=\"ds-switch\" checked aria-label=\"Enabled\">",
+      "css": ".ds-switch { appearance: none; -webkit-appearance: none; margin: 0; position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--raised-2, #242428); box-shadow: inset 0 0 0 1px #3a3a42; cursor: pointer; transition: background-color 160ms ease, box-shadow 160ms ease; } .ds-switch::after { content: \"\"; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--fg-dim, #a8a8b3); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease; } .ds-switch:checked { background: var(--accent, #f08c3c); box-shadow: none; } .ds-switch:checked::after { transform: translateX(16px); background: var(--accent-ink, #1a1006); } .ds-switch:focus-visible { outline: 2px solid var(--accent, #f08c3c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Position picker; selected segment lifts to raised-2.",
+      "html": "<div class=\"ds-seg\"><input type=\"radio\" name=\"p\" id=\"p1\" checked><label for=\"p1\">Taskbar right</label><input type=\"radio\" name=\"p\" id=\"p2\"><label for=\"p2\">Taskbar left</label><input type=\"radio\" name=\"p\" id=\"p3\"><label for=\"p3\">Top notch</label></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--ground, #111113); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line, #2a2a2f); font: 13px/1.4 \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif; } .ds-seg input { position: absolute; opacity: 0; pointer-events: none; } .ds-seg label { padding: 5px 12px; border-radius: 6px; color: var(--fg-dim, #a8a8b3); cursor: pointer; white-space: nowrap; transition: background-color 120ms ease, color 120ms ease; } .ds-seg label:hover { color: var(--fg, #f4f4f5); } .ds-seg input:checked + label { background: var(--raised-2, #242428); color: var(--fg, #f4f4f5); box-shadow: inset 0 0 0 1px #3a3a42; } .ds-seg input:focus-visible + label { outline: 2px solid var(--accent, #f08c3c); outline-offset: 1px; }"
+    },
+    {
+      "name": "Settings Row Group",
+      "kind": "custom",
+      "refersTo": "settings-row",
+      "description": "Uppercase group label over a rounded block of hairline-divided rows with a status dot.",
+      "html": "<section class=\"ds-group\"><h2>Widgets</h2><div class=\"ds-rows\"><div class=\"ds-srow\"><div><span class=\"ds-title\">Claude usage</span><span class=\"ds-status\"><i class=\"ds-dot ok\"></i>Connected</span></div><span class=\"ds-ctrl\">On</span></div><div class=\"ds-srow\"><div><span class=\"ds-title\">GitHub</span><span class=\"ds-status\"><i class=\"ds-dot idle\"></i>Sign in with gh auth login</span></div><span class=\"ds-ctrl\">On</span></div></div></section>",
+      "css": ".ds-group { font: 13px/1.4 \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif; color: var(--fg, #f4f4f5); } .ds-group h2 { margin: 0 0 8px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim, #a8a8b3); } .ds-rows { background: var(--raised, #1b1b1e); border-radius: 10px; overflow: hidden; } .ds-srow { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; min-height: 52px; padding: 10px 16px; box-sizing: border-box; } .ds-srow + .ds-srow { box-shadow: inset 0 1px 0 var(--line, #2a2a2f); } .ds-srow:hover { background: #1f1f23; } .ds-title { display: block; font-weight: 500; } .ds-status { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--fg-dim, #a8a8b3); } .ds-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-faint, #8e8e99); } .ds-dot.ok { background: var(--ok, #56d364); } .ds-dot.idle { background: var(--warn, #fbbf24); } .ds-ctrl { color: var(--fg-dim, #a8a8b3); }"
+    },
+    {
+      "name": "Usage Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Raised panel card with label, meter and percentage rows.",
+      "html": "<div class=\"ds-card\"><h3>Claude</h3><div class=\"ds-row\"><span class=\"ds-label\">5-hour</span><div class=\"ds-bar\"><i style=\"width:62%\"></i></div><span class=\"ds-pct\">62%</span></div><div class=\"ds-row\"><span class=\"ds-label\">Weekly</span><div class=\"ds-bar\"><i style=\"width:28%\"></i></div><span class=\"ds-pct\">28%</span></div></div>",
+      "css": ".ds-card { background: var(--raised, #1b1b1e); border-radius: 10px; padding: 10px 12px; color: var(--fg, #f4f4f5); font: 13px/1.4 \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-card h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; } .ds-row { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 3px 8px; padding: 3px 0; } .ds-label { color: var(--fg-dim, #a8a8b3); } .ds-bar { height: 6px; border-radius: 3px; background: var(--raised-2, #242428); overflow: hidden; } .ds-bar i { display: block; height: 100%; border-radius: 3px; background: var(--fg, #f4f4f5); transition: width 400ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-pct { font-weight: 600; }"
+    },
+    {
+      "name": "Strip Pill",
+      "kind": "custom",
+      "refersTo": "pill",
+      "description": "Collapsed island content: bold live values with dim secondary items.",
+      "html": "<div class=\"ds-pill\"><span>Claude 62%</span><span>Codex 18%</span><span class=\"dim\">gh 14</span></div>",
+      "css": ".ds-pill { display: inline-flex; gap: 14px; align-items: center; height: 30px; padding: 0 14px; white-space: nowrap; background: var(--ground, #111113); color: var(--fg, #f4f4f5); border-radius: 15px; font: 600 13px/1.4 \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-pill .dim { color: var(--fg-faint, #8e8e99); font-weight: 400; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Opaque Island",
+    "overview": "One solid near-black shape lives on the screen edge: a strip inside the taskbar, or a small pill hanging from the top center. On hover the same shape unclips into the panel; it never spawns a second window or a floating card. The settings window speaks the same material, so a user moving between them sees one object, not two apps.\n\nThe world is dense, quiet and opaque. Text does the work: tabular numerals, three foreground steps, and a single orange accent that marks what is active, focused or launchable. Status uses GitHub's own greens plus amber and red, so connection state reads the way developers already read it. Nothing is translucent. Depth comes from two raised greys and inset hairlines, not from blur or shadow.\n\nThe build rejects the Windows Settings sidebar-of-pages pattern and glass or acrylic surfaces. Every surface is a plain stack of grouped rows or cards on the ground.",
+    "keyCharacteristics": [
+      "Fully opaque surfaces; no transparency, blur or acrylic anywhere.",
+      "One accent (orange) for active controls, focus and launcher icons.",
+      "Three-step text ramp (fg, fg-dim, fg-faint) carries hierarchy before size does.",
+      "Inset 1px hairlines separate rows; outer drop shadows are absent.",
+      "The collapsed and open island are one shape, morphed with clip-path."
+    ],
+    "rules": [
+      { "name": "The Opaque Rule", "body": "Every surface color is fully opaque. The only alpha in the system is text selection, the calendar cell outline and the preview pill's crop-edge mask.", "section": "colors" },
+      { "name": "The One Ember Rule", "body": "Orange marks state and action only: on, focused, launchable. It is never a background panel, a heading color or decoration.", "section": "colors" },
+      { "name": "The Weight Before Size Rule", "body": "Hierarchy inside the panel comes from weight (400/500/600) and the three text tones. Sizes stay between 10px and 17px.", "section": "typography" },
+      { "name": "The Hairline Not Shadow Rule", "body": "Separation is a 1px line in Hairline grey. Blur shadows, glows and floating elevation are not part of this world.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every surface opaque: Island Ground (#111113), Raised Slate (#1b1b1e), Raised Slate Two (#242428).",
+      "Do use orange (#f08c3c) only for on-state, focus, launch icons and links.",
+      "Do separate rows with 1px inset Hairline lines (#2a2a2f), not gaps plus shadows.",
+      "Do build at 13px base with tabular numerals, using weight and the three text tones for hierarchy.",
+      "Do draw new icons in the shared 24px, 1.75-stroke round-cap set and render them in currentColor.",
+      "Do show tool connection state with the 7px status dot in ok, warn or bad.",
+      "Do animate the island with clip-path on the shared ease-out curve, and honor reduced motion."
+    ],
+    "donts": [
+      "Don't use translucency, backdrop blur or acrylic on any surface.",
+      "Don't add outer drop shadows or glows for elevation.",
+      "Don't split settings into a sidebar of pages or a first-run wizard; keep one grouped, searchable column.",
+      "Don't use Island Ground for the collapsed top-center notch; it vanishes on dark tab bars. Use Notch Grey (#55555e).",
+      "Don't introduce a second accent hue; status colors are for status only."
+    ]
+  }
+}

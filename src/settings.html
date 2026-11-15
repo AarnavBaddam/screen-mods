@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Screen Mods Settings</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body class="settings">
+  <div class="pinned">
+    <header class="top">
+      <h1>Screen Mods</h1>
+      <label class="search">
+        <span id="search-icon"></span>
+        <input id="q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false">
+      </label>
+    </header>
+    <section class="preview" aria-label="Live preview of your bar">
+      <div id="screen" class="screen"></div>
+      <p id="preview-caption" class="preview-caption"></p>
+    </section>
+  </div>
+  <main id="list" class="list"></main>
+  <p id="empty" class="empty" hidden></p>
+  <script src="icons.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

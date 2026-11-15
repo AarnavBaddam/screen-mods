@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:820px;height:620px;background:#111113;color:#f4f4f5;font:13px/1.4 "Segoe UI",sans-serif;display:grid;grid-template-columns:220px 1fr}
+nav{background:#0b0b0d;padding:24px 16px;border-right:1px solid #232327}
+nav h1{font-size:16px;margin:0 0 24px}
+.step{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;margin-bottom:4px;color:#a1a1aa}
+.step.on{background:#1c1c1f;color:#f4f4f5}
+.sq{width:14px;height:14px;border-radius:3px;background:#151b23;outline:1px solid #2a2a2e}
+.l4{background:#56d364}.l2{background:#196c2e}
+main{padding:28px 32px}
+h2{font-size:22px;margin:0 0 4px}.sub{color:#a1a1aa;margin:0 0 20px}
+.screen{background:#1c1c1f;border-radius:12px;height:230px;position:relative;margin-bottom:20px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:22px;background:#26262a;border-radius:0 0 12px 12px}
+.pill{position:absolute;right:90px;bottom:4px;height:14px;width:150px;background:#f08c3c;border-radius:7px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{background:#1c1c1f;border:1px solid #2a2a2e;border-radius:10px;padding:12px}.opt.sel{border-color:#f08c3c}
+.foot{display:flex;justify-content:flex-end;margin-top:22px}.btn{background:#f08c3c;color:#111;border-radius:8px;padding:8px 18px;font-weight:600}
+</style></head><body>
+<nav><h1>Screen Mods</h1>
+<div class="step on"><i class="sq l4"></i>1 · Place</div><div class="step"><i class="sq l2"></i>2 · Show</div>
+<div class="step"><i class="sq"></i>3 · Launch</div><div class="step"><i class="sq"></i>4 · Connect</div></nav>
+<main><h2>Where should it sit?</h2><p class="sub">Drag the bar on your screen, or pick a spot.</p>
+<div class="screen"><div class="tb"></div><div class="pill"></div></div>
+<div class="seg"><div class="opt sel">Taskbar · right</div><div class="opt">Taskbar · left</div><div class="opt">Top notch</div></div>
+<div class="foot"><span class="btn">Next: Show</span></div></main>
+</body></html>

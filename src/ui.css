@@ -1,0 +1,143 @@
+html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+
+/* ---------- the island: one opaque shape, clipped to the bar/pill when collapsed ---------- */
+.island {
+  position: absolute; left: 0; top: 0;
+  display: flex; flex-direction: column;
+  width: max-content; min-width: 360px; max-width: 900px;
+  background: var(--ground);
+  /* Collapsed clip, set from JS to the pill's rect (insets + 4 corner radii). */
+  clip-path: inset(var(--ct, 0) var(--cr, 0) var(--cb, 0) var(--cl, 0) round var(--r1, 0) var(--r2, 0) var(--r3, 0) var(--r4, 0));
+  transition: clip-path 200ms var(--ease-out);
+}
+.island.open {
+  clip-path: inset(0 0 0 0 round var(--e1) var(--e2) var(--e3) var(--e4));
+  transition-duration: 300ms;
+}
+/* The window is sized to the island, so it always sits at 0,0. The notch hangs from the top edge. */
+.pos-top-center .island { flex-direction: column-reverse; }
+/* Collapsed notch: a mid-grey that reads on dark and light tab bars alike (the panel ground vanished on dark Chrome). */
+.pos-top-center .island:not(.open) { background: #55555e; }
+.pos-top-center .island { transition: clip-path 200ms var(--ease-out), background-color 160ms ease; }
+.pos-top-center .island.open { transition-duration: 300ms, 160ms; }
+
+.content {
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 10px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 120ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.pos-top-center .content { transform: translateY(-8px); padding: 4px 12px 14px; }
+.island.open .content { opacity: 1; transform: none; transition: opacity 220ms 60ms var(--ease-out), transform 300ms var(--ease-out); }
+
+/* ---------- strip row (sits in the taskbar) ---------- */
+.strip { display: flex; align-items: center; height: var(--bar-h, 48px); flex: none; }
+.pos-taskbar-right .strip { justify-content: flex-end; }
+.pos-top-center .strip { justify-content: center; height: 34px; }
+.island.open .strip { box-shadow: inset 0 1px 0 var(--line); }
+.pos-top-center .island.open .strip { box-shadow: inset 0 -1px 0 var(--line); }
+.pill {
+  display: flex; gap: 14px; align-items: center; white-space: nowrap;
+  height: 30px; padding: 0 14px; font-weight: 600;
+}
+.pos-top-center .pill { opacity: 0; transition: opacity 120ms; }
+.pos-top-center .island.open .pill { opacity: 1; transition: opacity 200ms 80ms; }
+.item.dim { color: var(--fg-faint); font-weight: 400; }
+.item.err { color: var(--fg-faint); }
+
+/* ---------- launchers ---------- */
+.launchers { display: flex; gap: 6px; flex-wrap: wrap; }
+.launchers:empty { display: none; }
+.launch {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px;
+  background: var(--raised); color: var(--fg); border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; font-weight: 500; cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.launch:hover { background: var(--raised-2); border-color: #3a3a40; }
+.launch:active { transform: scale(0.97); }
+.launch .icon { color: var(--accent); }
+
+/* ---------- cards ---------- */
+.cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cards.wide { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
+.card { background: var(--raised); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.cards.wide .card.full { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.card h3 { margin: 0; font-size: 13px; font-weight: 600; }
+.row { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 3px 8px; padding: 3px 0; }
+.row .sub { grid-column: 2 / -1; color: var(--fg-dim); }
+.label { color: var(--fg-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 6px; border-radius: 3px; background: var(--raised-2); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 3px; background: var(--fg); transition: width 400ms var(--ease-out); }
+.pct { font-weight: 600; }
+.err-msg { margin: 0; color: var(--bad); }
+/* Agent rows: the label is the session name, so give it the full row width. */
+.row:has(.state-dot) { grid-template-columns: 1fr; }
+.row:has(.state-dot) .label { color: var(--fg); }
+.row:has(.state-dot) .sub { grid-column: 1; padding-left: 15px; }
+.state-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--fg-faint); }
+.state-dot.working { background: var(--ok); }
+.state-dot.waiting { background: var(--warn); }
+.muted { margin: 0; color: var(--fg-dim); }
+
+.settings-link {
+  align-self: flex-end; display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 0; padding: 4px 6px; border-radius: 6px;
+  color: var(--fg-faint); font: inherit; cursor: pointer;
+}
+.settings-link:hover { color: var(--fg); background: var(--raised); }
+
+/* ---------- contribution calendar (GitHub layout: 10px cells, 3px gaps) ---------- */
+.year-nav { display: flex; align-items: center; gap: 2px; color: var(--fg-dim); }
+.year-nav span { min-width: 104px; text-align: center; font-weight: 500; color: var(--fg); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  background: none; color: var(--fg-dim); border: 0; border-radius: 6px; cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) { background: var(--raised-2); color: var(--fg); }
+.icon-btn:disabled { opacity: 0.3; cursor: default; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 2px 4px;
+  color: var(--accent); font: inherit; cursor: pointer; border-radius: 4px;
+}
+.link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link-btn .icon { width: 13px; height: 13px; }
+
+.hm-grid { display: grid; grid-template-columns: 28px; grid-auto-columns: 10px; grid-template-rows: 15px repeat(7, 10px); gap: 3px; }
+.hm-cell {
+  display: block; width: 10px; height: 10px; padding: 0; border: 0; border-radius: 2px; cursor: pointer;
+  outline: 1px solid rgba(255, 255, 255, 0.05); outline-offset: -1px;
+}
+.hm-cell:hover { outline: 1px solid var(--fg-dim); }
+.hm-cell.selected { outline: 2px solid var(--fg); outline-offset: 0; }
+.l0 { background: var(--gh-0); } .l1 { background: var(--gh-1); } .l2 { background: var(--gh-2); }
+.l3 { background: var(--gh-3); } .l4 { background: var(--gh-4); }
+.hm-month { grid-row: 1; color: var(--fg-dim); font-size: 11px; line-height: 13px; }
+.hm-day { grid-column: 1; color: var(--fg-dim); font-size: 10px; line-height: 10px; }
+.hm-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: var(--fg-dim); font-size: 11px; gap: 12px; }
+.hm-legend { display: flex; align-items: center; gap: 3px; }
+.hm-legend i { width: 10px; height: 10px; border-radius: 2px; }
+.hm-legend i:first-of-type { margin-left: 4px; }
+.hm-legend i:last-of-type { margin-right: 4px; }
+
+.hm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 10px; background: var(--line); border-radius: 8px; overflow: hidden; }
+.hm-stat { background: var(--raised); padding: 7px 10px; }
+.hm-stat b { display: block; font-size: 15px; font-weight: 600; }
+.hm-stat span { color: var(--fg-dim); font-size: 11px; }
+
+.hm-day-detail { margin-top: 10px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line); }
+.hm-day-detail header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.hm-day-detail h4 { margin: 0; font-size: 13px; font-weight: 600; }
+.hm-day-detail .muted { font-size: 12px; }
+.day-list { list-style: none; margin: 0; padding: 0; }
+.day-list li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.day-list .link-btn { color: var(--fg); padding: 0; max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: left; }
+.day-list .link-btn:hover { color: var(--accent); }
+.day-list .count { color: var(--fg-dim); white-space: nowrap; }
+.day-kind { color: var(--fg-faint); font-size: 11px; margin: 8px 0 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .island, .island.open { transition-duration: 1ms; }
+  .content, .pos-top-center .content { transform: none; }
+  .island.open .content { transition: opacity 160ms; }
+}

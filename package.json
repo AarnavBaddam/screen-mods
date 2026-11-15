@@ -1,0 +1,14 @@
+{
+  "name": "screen-mods",
+  "version": "0.2.0",
+  "description": "Taskbar strip / top notch showing Claude and Codex limits, GitHub activity and system stats",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4"
+  }
+}

@@ -1,0 +1,38 @@
+/* Shared palette for the island and settings. Everything is opaque by design. */
+:root {
+  --ground: #111113;
+  --raised: #1b1b1e;
+  --raised-2: #242428;
+  --line: #2a2a2f;
+  --fg: #f4f4f5;
+  --fg-dim: #a8a8b3;
+  --fg-faint: #8e8e99; /* ≥4.5:1 on --raised, used for placeholders and quiet text */
+  --accent: #f08c3c;
+  --accent-ink: #1a1006;
+  --ok: #56d364;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  /* GitHub dark-theme contribution greens, level 0 (none) to 4 (most). */
+  --gh-0: #151b23;
+  --gh-1: #033a16;
+  --gh-2: #196c2e;
+  --gh-3: #2ea043;
+  --gh-4: #56d364;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", "Cantarell", "Ubuntu", system-ui, sans-serif;
+  font: 13px/1.4 var(--font);
+  color: var(--fg);
+  color-scheme: dark;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: rgba(240, 140, 60, 0.35); color: var(--fg); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--raised-2) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--raised-2); border-radius: 5px; border: 2px solid var(--ground); }
+::-webkit-scrollbar-track { background: transparent; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }

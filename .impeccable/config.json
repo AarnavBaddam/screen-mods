@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/status-first.html"
+        ],
+        "createdAt": "2026-11-15T18:39:59.237Z",
+        "reason": "agent: unchosen decision-round sketch (user locked dense-list); never ships"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/setup-track.html"
+        ],
+        "createdAt": "2026-11-15T18:45:23.165Z",
+        "reason": "agent: decision-round sketch drawn before DESIGN.md existed; never ships"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/dense-list.html"
+        ],
+        "createdAt": "2026-11-15T18:45:23.311Z",
+        "reason": "agent: decision-round sketch drawn before DESIGN.md existed; never ships"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/status-first.html"
+        ],
+        "createdAt": "2026-11-15T18:45:23.456Z",
+        "reason": "agent: decision-round sketch drawn before DESIGN.md existed; never ships"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Settings layout",
+  "question": "Three layouts for the Screen Mods settings window, all in the panel's look (opaque dark, GitHub greens, orange accent). Pick the structure.",
+  "options": [
+    {
+      "id": "setup-track",
+      "kind": "assigned",
+      "label": "Setup track",
+      "kicker": "THE ROLL",
+      "lineage": "first-run setup that stays as settings",
+      "thesis": "Four stops, Place, Show, Launch, Connect, that a friend can walk through once and you can jump between later.",
+      "palette": ["#111113", "#1c1c1f", "#f08c3c", "#56d364"],
+      "materials": ["opaque panels", "contribution-square progress"],
+      "viewport": "Left rail of four steps whose squares fill green as each is set; right side shows one step with a live preview of the bar or pill.",
+      "risk": "Feels slower than a flat list once everything is already configured.",
+      "html": ".impeccable/mocks/decision/setup-track.html",
+      "htmlFrame": "820x620"
+    },
+    {
+      "id": "dense-list",
+      "kind": "dealt",
+      "label": "One searchable list",
+      "lineage": "editor-style settings list",
+      "thesis": "Every setting in one grouped, searchable column, with the live bar preview pinned on top.",
+      "palette": ["#111113", "#1c1c1f", "#f08c3c", "#56d364"],
+      "materials": ["grouped rows", "pinned preview"],
+      "viewport": "Search field and a live strip preview at top, then grouped rows: Placement, Widgets, Launchers, General.",
+      "risk": "Least welcoming to someone you share it with who doesn't know what each widget needs.",
+      "html": ".impeccable/mocks/decision/dense-list.html",
+      "htmlFrame": "820x620"
+    },
+    {
+      "id": "status-first",
+      "kind": "dealt",
+      "label": "Connections first",
+      "lineage": "health check above settings",
+      "thesis": "Opens on live tiles proving Claude, Codex, GitHub and System are connected, with placement and widgets below.",
+      "palette": ["#111113", "#1c1c1f", "#f08c3c", "#56d364"],
+      "materials": ["status tiles", "live readings"],
+      "viewport": "Four connection tiles with real readings and a fix hint when one is missing; below, placement picker and widget list side by side.",
+      "risk": "Placement controls sit below the fold on a short window.",
+      "html": ".impeccable/mocks/decision/status-first.html",
+      "htmlFrame": "820x620"
+    }
+  ],
+  "reroll": true,
+  "buildPath": { "value": "code", "toggle": false },
+  "steer": true
+}
